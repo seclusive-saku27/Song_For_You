@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sakshi</title>
+    <link href="https://fonts.googleapis.com/css?family=VT323" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Messages -->
+    <div class="textCont" id="messageBox"></div>
+
+    <!-- Song Player -->
+    <div class="song">
+      <div class="player">
+        <audio class="audio" src="song.mp3" autoplay loop></audio>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <a href="https://www.instagram.com/untoldcoding/" target="_blank">Made with 💕 by Sakshi</a>
+    </footer>
+
+    <script src="sakshi.js"></script>
+    <script src="new.js"></script>
+    <script>
+      // Music Play/Pause Toggle
+      var pause = document.querySelector(".pause");
+      var audio = document.querySelector(".audio");
+
+      function togglePlay() {
+        if (audio.paused) {
+          audio.play();
+          pause.innerHTML = "🔇";
+          pause.style.color = "#ff69b4";
+        } else {
+          audio.pause();
+          pause.innerHTML = "🔊";
+          pause.style.color = "#848484";
+        }
+      }
+
+      // Typing Feeling Messages
+      const messages = [
+        "🌸 Every song reminds me of you...",
+        "💌 You are my favorite chapter in this story of life.",
+        "✨ My heart beats in rhythm with your smile.",
+        "🌙 Even the stars envy the sparkle in your eyes.",
+        "💕 This song is a little piece of my heart for you..."
+      ];
+
+      let i = 0;
+      const box = document.getElementById("messageBox");
+
+      function showMessage() {
+        box.innerHTML = "";
+        let msg = messages[i];
+        let j = 0;
+
+        function typeWriter() {
+          if (j < msg.length) {
+            box.innerHTML += msg.charAt(j);
+            j++;
+            setTimeout(typeWriter, 80);
+          }
+        }
+        typeWriter();
+
+        i = (i + 1) % messages.length;
+      }
+
+      // Show new message every 5 seconds
+      showMessage();
+      setInterval(showMessage, 5000);
+    </script>
+  </body>
+</html>
